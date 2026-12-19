@@ -1,6 +1,10 @@
 # 🐒 monkey
 
-Open a Git branch in its own workspace, then enter it.
+I got tired of having to remember whether I’d already made a Git worktree for a given branch. I’d generally remember the name of the branch. In the event that I had made a worktree I’d then have to remember what I’d called the directory as well.
+
+These days I type `monkey feat/login` in either case. If there’s a worktree for `feat/login` I’m in it. If there isn’t one I’m in it anyway, having just made it.
+
+It’s a shell function for the Mac. If I’d written a program which changed directory and exited I’d have been back where I started by the time I got my prompt back.
 
 > [!CAUTION]
 > Monkey is highly experimental. Commands, paths, and recovery behavior can change.
@@ -46,13 +50,13 @@ monkey feat/login
 monkey -c feat/login
 ```
 
-- `monkey <branch>` opens or creates a Git worktree.
-- `monkey -c <branch>` copies tracked, dirty, untracked, and ignored files with Rift.
-- Both commands enter the workspace in your current shell.
-- If the branch is missing, Monkey creates it from the current `HEAD`.
-- If an operation fails, Monkey keeps your current directory and preserves conflicting files.
+The time I’m most likely to want the second of these is just after I’ve discovered I’ve been working on the wrong branch.
 
-Run copy mode from the primary worktree. Monkey stops if Rift or copy-on-write support is unavailable.
+With `monkey <branch>` I get an ordinary Git worktree. In the absence of a branch of that name I get a new one starting at `HEAD`. I’d have to go back to the directory I came from to get at my uncommitted work.
+
+With `monkey -c <branch>` I get to take my mess with me. Rift makes a copy, complete with my edits, the files I haven’t added yet and even the ones I’ve asked Git to ignore. That last category would, in my case, be the first place I’d look for things I’d rather keep to myself.
+
+I can only do the latter from the primary worktree on a filesystem with copy-on-write support. If I haven’t got that or haven’t installed Rift, Monkey stops. In either mode I end up in the new directory on success and stay where I am on failure. Anything in the way is left alone.
 
 ## hooks
 
