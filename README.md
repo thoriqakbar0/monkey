@@ -71,7 +71,7 @@ The time I’m most likely to want this one is just after I’ve discovered I’
 
 With `monkey -c <branch>` I get to take my mess with me. Rift makes a copy, complete with my edits, the files I haven’t added yet and even the ones I’ve asked Git to ignore. That last category would, in my case, be the first place I’d look for things I’d rather keep to myself.
 
-I can only do this from the primary worktree, which is the directory I cloned into and not one Monkey made for me. It also has to be on a filesystem with copy-on-write support. If I haven’t got that or haven’t installed Rift, Monkey stops. In either mode I end up in the new directory on success and stay where I am on failure. Anything in the way is left alone.
+I can only do this from the primary worktree, which is the directory I cloned into and not a worktree Monkey made for me. It also has to be on a filesystem with copy-on-write support. If I haven’t got that or haven’t installed Rift, Monkey stops. In either mode I end up in the new directory on success and stay where I am on failure. Anything in the way is left alone.
 
 ## hooks
 
