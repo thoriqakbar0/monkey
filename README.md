@@ -45,18 +45,33 @@ npm install -g rift-snapshot
 
 ## use
 
+From inside a repository with at least one commit:
+
 ```console
 monkey feat/login
-monkey -c feat/login
 ```
 
-The time I’m most likely to want the second of these is just after I’ve discovered I’ve been working on the wrong branch.
+If my repository is at `~/work/app` and there’s no worktree for `feat/login`, I get this:
+
+```text
+created /Users/me/work/.worktrees/app/feat-login
+```
+
+I’m now in that directory, on that branch. The next time I type the same thing it says `entered` rather than `created`, and I end up in the same place.
 
 With `monkey <branch>` I get an ordinary Git worktree. In the absence of a branch of that name I get a new one starting at `HEAD`. I’d have to go back to the directory I came from to get at my uncommitted work.
 
+### take the mess too
+
+```console
+monkey -c feat/login
+```
+
+The time I’m most likely to want this one is just after I’ve discovered I’ve been working on the wrong branch.
+
 With `monkey -c <branch>` I get to take my mess with me. Rift makes a copy, complete with my edits, the files I haven’t added yet and even the ones I’ve asked Git to ignore. That last category would, in my case, be the first place I’d look for things I’d rather keep to myself.
 
-I can only do the latter from the primary worktree on a filesystem with copy-on-write support. If I haven’t got that or haven’t installed Rift, Monkey stops. In either mode I end up in the new directory on success and stay where I am on failure. Anything in the way is left alone.
+I can only do this from the primary worktree, which is the directory I cloned into and not one Monkey made for me. It also has to be on a filesystem with copy-on-write support. If I haven’t got that or haven’t installed Rift, Monkey stops. In either mode I end up in the new directory on success and stay where I am on failure. Anything in the way is left alone.
 
 ## hooks
 
